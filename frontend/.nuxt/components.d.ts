@@ -18,6 +18,7 @@ export const ChatBox: typeof import("../components/ChatBox.vue")['default']
 export const FilterSidebar: typeof import("../components/FilterSidebar.vue")['default']
 export const Footer: typeof import("../components/Footer.vue")['default']
 export const GameCard: typeof import("../components/GameCard.vue")['default']
+export const GamePlaceholder: typeof import("../components/GamePlaceholder.vue")['default']
 export const ImageGallery: typeof import("../components/ImageGallery.vue")['default']
 export const ListingCard: typeof import("../components/ListingCard.vue")['default']
 export const Navbar: typeof import("../components/Navbar.vue")['default']
@@ -53,6 +54,7 @@ export const LazyChatBox: LazyComponent<typeof import("../components/ChatBox.vue
 export const LazyFilterSidebar: LazyComponent<typeof import("../components/FilterSidebar.vue")['default']>
 export const LazyFooter: LazyComponent<typeof import("../components/Footer.vue")['default']>
 export const LazyGameCard: LazyComponent<typeof import("../components/GameCard.vue")['default']>
+export const LazyGamePlaceholder: LazyComponent<typeof import("../components/GamePlaceholder.vue")['default']>
 export const LazyImageGallery: LazyComponent<typeof import("../components/ImageGallery.vue")['default']>
 export const LazyListingCard: LazyComponent<typeof import("../components/ListingCard.vue")['default']>
 export const LazyNavbar: LazyComponent<typeof import("../components/Navbar.vue")['default']>

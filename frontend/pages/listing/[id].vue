@@ -10,7 +10,7 @@
     <div v-else-if="listing" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <!-- Left: Images + Description -->
       <div class="lg:col-span-2 space-y-6">
-        <ImageGallery :images="listing.images || []" />
+        <ImageGallery :images="listing.images || []" :game="listing.game" :rank="listing.rank" />
 
         <!-- Info -->
         <div class="card p-6 space-y-6">

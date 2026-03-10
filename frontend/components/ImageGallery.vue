@@ -7,17 +7,21 @@
         :src="imageUrl(images[selectedIndex])"
         :alt="`Image ${selectedIndex + 1}`"
         class="w-full h-full object-cover"
+        @error="imgError = true"
       />
-      <div v-else class="w-full h-full flex items-center justify-center text-gray-400">
-        No images available
-      </div>
+      <GamePlaceholder
+        v-if="!images.length || imgError"
+        :game="game"
+        :rank="rank"
+        size="lg"
+      />
 
       <!-- Nav arrows -->
       <template v-if="images.length > 1">
-        <button @click="prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors">
+        <button @click="prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
         </button>
-        <button @click="next" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors">
+        <button @click="next" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70 transition-colors z-10">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
         </button>
       </template>
@@ -43,10 +47,13 @@
 <script setup lang="ts">
 const props = defineProps<{
   images: string[];
+  game?: string;
+  rank?: string;
 }>();
 
 const config = useRuntimeConfig();
 const selectedIndex = ref(0);
+const imgError = ref(false);
 
 const imageUrl = (path: string) => {
   if (path.startsWith('http')) return path;

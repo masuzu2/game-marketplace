@@ -44,6 +44,7 @@
         <div v-for="listing in myListings.slice(0, 5)" :key="listing._id" class="flex items-center gap-4 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
           <div class="w-16 h-12 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700 flex-shrink-0">
             <img v-if="listing.images?.length" :src="imageUrl(listing.images[0])" class="w-full h-full object-cover" />
+            <GamePlaceholder v-else :game="listing.game" size="sm" />
           </div>
           <div class="flex-1 min-w-0">
             <p class="font-medium text-gray-900 dark:text-white truncate">{{ listing.title }}</p>

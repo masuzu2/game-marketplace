@@ -18,6 +18,7 @@ interface _GlobalComponents {
   FilterSidebar: typeof import("../../components/FilterSidebar.vue")['default']
   Footer: typeof import("../../components/Footer.vue")['default']
   GameCard: typeof import("../../components/GameCard.vue")['default']
+  GamePlaceholder: typeof import("../../components/GamePlaceholder.vue")['default']
   ImageGallery: typeof import("../../components/ImageGallery.vue")['default']
   ListingCard: typeof import("../../components/ListingCard.vue")['default']
   Navbar: typeof import("../../components/Navbar.vue")['default']
@@ -53,6 +54,7 @@ interface _GlobalComponents {
   LazyFilterSidebar: LazyComponent<typeof import("../../components/FilterSidebar.vue")['default']>
   LazyFooter: LazyComponent<typeof import("../../components/Footer.vue")['default']>
   LazyGameCard: LazyComponent<typeof import("../../components/GameCard.vue")['default']>
+  LazyGamePlaceholder: LazyComponent<typeof import("../../components/GamePlaceholder.vue")['default']>
   LazyImageGallery: LazyComponent<typeof import("../../components/ImageGallery.vue")['default']>
   LazyListingCard: LazyComponent<typeof import("../../components/ListingCard.vue")['default']>
   LazyNavbar: LazyComponent<typeof import("../../components/Navbar.vue")['default']>

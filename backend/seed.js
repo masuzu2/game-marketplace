@@ -8,6 +8,7 @@ import User from "./models/User.js";
 import Listing from "./models/Listing.js";
 import Review from "./models/Review.js";
 import Transaction from "./models/Transaction.js";
+import { getImagesForGame } from "./imageData.js";
 
 dotenv.config();
 
@@ -118,7 +119,13 @@ const seedData = async () => {
 
   // ============ LISTINGS ============
 
-  const listings = await Listing.create([
+  // Helper to auto-add images
+  const withImages = (listing) => ({
+    ...listing,
+    images: getImagesForGame(listing.game),
+  });
+
+  const rawListings = [
     // ===== VALORANT =====
     {
       game: "Valorant",
@@ -671,7 +678,9 @@ const seedData = async () => {
       views: 3100,
       favorites: 145,
     },
-  ]);
+  ];
+
+  const listings = await Listing.create(rawListings.map(withImages));
 
   // ============ REVIEWS ============
 

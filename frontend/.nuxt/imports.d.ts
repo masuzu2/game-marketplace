@@ -31,6 +31,7 @@ export { setInterval } from '#app/compat/interval';
 export { definePageMeta } from '../node_modules/nuxt/dist/pages/runtime/composables';
 export { defineLazyHydrationComponent } from '#app/composables/lazy-hydration';
 export { useApi } from '../composables/useApi';
+export { useGameImage } from '../composables/useGameImage';
 export { useSocket } from '../composables/useSocket';
 export { useAuthStore } from '../stores/auth';
 export { useListingsStore } from '../stores/listings';

@@ -22,6 +22,7 @@
         <div class="flex items-center gap-4">
           <div class="w-24 h-16 rounded-lg overflow-hidden bg-gray-100 dark:bg-gray-700 flex-shrink-0">
             <img v-if="listing.images?.length" :src="imageUrl(listing.images[0])" class="w-full h-full object-cover" />
+            <GamePlaceholder v-else :game="listing.game" size="sm" />
           </div>
           <div class="flex-1 min-w-0">
             <NuxtLink :to="`/listing/${listing._id}`" class="font-semibold text-gray-900 dark:text-white hover:text-primary-600 truncate block">
